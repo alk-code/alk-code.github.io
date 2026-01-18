@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - alk-code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 2.2fr;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--dark);
+            color: white;
+            padding: 30px 25px;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-initial {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+
+        .name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 300;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .contact-icon {
+            width: 16px;
+            height: 16px;
+            fill: var(--primary-light);
+            flex-shrink: 0;
+        }
+
+        .skill-item {
+            margin-bottom: 12px;
+        }
+
+        .skill-name {
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #e2e8f0;
+        }
+
+        .skill-bar {
+            height: 4px;
+            background: #334155;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .hobby-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .hobby-tag {
+            background: #334155;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            color: #e2e8f0;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 30px 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .header-subtitle {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 20px;
+            padding-bottom: 18px;
+            border-left: 2px solid var(--light-gray);
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+            border-left-color: transparent;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 3px;
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .timeline-date {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        .timeline-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 2px;
+        }
+
+        .timeline-place {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        .timeline-desc {
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .tech-category {
+            background: var(--bg);
+            padding: 12px 15px;
+            border-radius: 8px;
+        }
+
+        .tech-category-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tech-category-content {
+            font-size: 12px;
+            color: var(--dark);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .page {
+                margin: 0;
+                box-shadow: none;
+                width: 100%;
+                min-height: 100vh;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="profile-initial">C</div>
+                <div class="name">alk-code</div>
+                <div class="tagline">High School Sophomore <br />(European Section)</div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Contact</div>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <span>Lyon, France</span>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <span>upon request</span>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    <span>upon request</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Skills</div>
+                <div class="skill-item">
+                    <div class="skill-name">Python</div>
+                    <div class="skill-bar"><div class="skill-level" style="width: 25%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">Robotics</div>
+                    <div class="skill-bar"><div class="skill-level" style="width: 20%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">PC Assembly</div>
+                    <div class="skill-bar"><div class="skill-level" style="width: 30%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">English (B1)</div>
+                    <div class="skill-bar"><div class="skill-level" style="width: 65%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">Chinese (A2)</div>
+                    <div class="skill-bar"><div class="skill-level" style="width: 20%"></div></div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Interests</div>
+                <div class="hobby-list">
+                    <span class="hobby-tag">CrossFit</span>
+                    <span class="hobby-tag">Boxing</span>
+                    <span class="hobby-tag">Reading</span>
+                    <span class="hobby-tag">Gaming</span>
+                    <span class="hobby-tag">Manga</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="header">
+                <h1 class="header-title">Seeking an IT Internship</h1>
+                <p class="header-subtitle">
+                    As a high school sophomore passionate about computing, I am eager to explore digital careers 
+                    with the goal of specializing in Computer Science (NSI). Curious and self-taught, I am 
+                    currently learning Python and enjoy understanding how technology works.
+                </p>
+            </header>
+
+            <section class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="timeline-item">
+                    <div class="timeline-date">2024 - 2025</div>
+                    <div class="timeline-title">General Sophomore Year — European Section</div>
+                    <div class="timeline-place">Lycée Lacassagne, Lyon</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2024</div>
+                    <div class="timeline-title">Junior High School Diploma (Brevet) — Highest Honors</div>
+                    <div class="timeline-desc">Final oral presentation delivered in English</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2023 - 2024</div>
+                    <div class="timeline-title">TUMO</div>
+                    <div class="timeline-desc">One-year program — Programming & Robotics Modules</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Experience</h2>
+                <div class="timeline-item">
+                    <div class="timeline-date">8th Grade Internship</div>
+                    <div class="timeline-title">IT Department</div>
+                    <div class="timeline-place">[INSURANCE COMPANY], Lyon</div>
+                    <div class="timeline-desc">Discovery of IT professions: shadowing network, development, and technical support teams</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">9th Grade Internship</div>
+                    <div class="timeline-title">Urban Planning Department</div>
+                    <div class="timeline-place">Mairie dans l'ain</div>
+                    <div class="timeline-desc">Administrative filing and participation in field missions</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="tech-grid">
+                    <div class="tech-category">
+                        <div class="tech-category-title">Programming</div>
+                        <div class="tech-category-content">Python (self-taught), introduction to robotics</div>
+                    </div>
+                    <div class="tech-category">
+                        <div class="tech-category-title">Hardware</div>
+                        <div class="tech-category-content">Full PC assembly, diagnostics and repair of consoles (Xbox 360, PS4)</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Key Strengths</h2>
+                <div class="tech-grid">
+                    <div class="tech-category">
+                        <div class="tech-category-title">Autonomy</div>
+                        <div class="tech-category-content">Self-driven learner</div>
+                    </div>
+                    <div class="tech-category">
+                        <div class="tech-category-title">Curiosity</div>
+                        <div class="tech-category-content">Avid reader (≈1 book/week), technology enthusiast</div>
+                    </div>
+                    <div class="tech-category">
+                        <div class="tech-category-title">Discipline</div>
+                        <div class="tech-category-content">Highest Honors at Brevet, regular sports practice</div>
+                    </div>
+                    <div class="tech-category">
+                        <div class="tech-category-title">Perseverance</div>
+                        <div class="tech-category-content">3 years of boxing, completed hardware projects</div>
+                    </div>
+                </div>
+            </section>
+
+            <div style="margin-top: 15px; padding: 12px 15px; background: var(--bg); border-radius: 8px; border-left: 3px solid var(--primary);">
+                <div style="font-size: 11px; font-weight: 600; color: var(--primary); margin-bottom: 4px;">INTERNSHIP SOUGHT</div>
+                <div style="font-size: 12px; color: var(--dark);">[From June 15th to 26th, 2026] — Duration: 2 weeks</div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
